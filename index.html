@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>archive of dalva</title>
+
+<style>
+  
+body{background:#111;color:#ccc;font-family:Courier New,monospace}
+h1{border-bottom:1px solid silver;padding-bottom:10px;font-family:Courier New,monospace}
+pre{font-family:Courier New,monospace}
+a{color:#4da6ff;text-decoration:none;cursor:pointer;font-family:Courier New,monospace}
+a:hover{text-decoration:underline;font-family:Courier New,monospace}
+.hidden{display:none}
+</style>
+
+</head>
+
+<body>
+
+<div id="mainPage">
+<h1>dalvaO_O</h1>
+
+<pre>
+no files are maintained by dalva.
+</pre>
+
+<table>
+  <tbody>
+<!-- <tr>
+<td><a onclick="openFile('Vegas_Versions')">VegasPro - Versions</a></td>
+</tr> -->
+<tr>
+<td><a onclick="openFile('Vegas_Plugins')">VegasPro - Plugins</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div id="filePage" class="hidden">
+
+<h1 id="fileTitle"></h1>
+
+<p id="content"></p>
+
+<p><a onclick="goBack()"><- Back</a></p>
+
+</div>
+
+
+<script>
+
+const files = {
+  Vegas_Plugins: {
+    items: [
+      {
+        title: "HitFilm ... pass: none",
+        url: "https://www.mediafire.com/file/f22dthshufvuiqh/hitfilm.exe/file"
+      },
+      {
+        title: "Universe ... pass: none",
+        url: "https://www.mediafire.com/file/pnn83zkiqa8rqqi/universe.exe/file"
+      },
+      {
+        title: "BCC ... pass: dalva",
+        url: "https://www.mediafire.com/file/jgripq9huyimvhm/bcc.rar/file"
+      },
+      {
+        title: "Magic Bullet ... pass: dalva",
+        url: "https://www.mediafire.com/file/b7wte0ofei8oziu/magicbullet.rar/file"
+      },
+      {
+        title: "RSMB ... pass: dalva",
+        url: "https://www.mediafire.com/file/vbzbby98m109m8w/rsmb.rar/file"
+      },
+      {
+        title: "NewBlue ... pass: dalva",
+        url: "https://www.mediafire.com/file/bemyye3b3k9bl52/newblue.rar/file"
+      },
+      {
+        title: "Sapphire ... pass: dalva",
+        url: "https://www.mediafire.com/file/rid076egfaz1rhf/sapphire.rar/file"
+      },
+      {
+        title: "Twixtor ... pass: dalva",
+        url: "https://www.mediafire.com/file/8eycli7kx70jknn/twixtor.rar/files"
+      },
+      {
+        title: "ReVision ... pass: cyan",
+        url: "https://drive.google.com/file/d/1rqnpOT6CNkJAvyhBxuBNvV5RLo6xejm6/view?usp=drive_link"
+      },
+      {
+        title: "Frischluft ... pass: cyan",
+        url: "https://drive.google.com/file/d/1VpfKX8zVQwP8uWP1KOAyglQnMNscDR9T/view?usp=drive_link"
+      }
+    ]
+  },
+  // Vegas_Versions: {
+  //   items: [
+  //     {
+  //       title: "VegasPro 23 ... pass: none",
+  //       url: "https://pixeldrain.com/u/6jR4HBf1"
+  //     },
+  //     {
+  //       title: "VegasPro 22 ... pass: none",
+  //       url: "https://pixeldrain.com/u/hpfhjGM3s"
+  //     }
+  //   ]
+  // }
+};
+
+function openFile(name){
+  const file = files[name];
+
+  document.getElementById("fileTitle").innerText = name;
+
+  const content = document.getElementById("content");
+  content.innerHTML = "";
+
+  file.items.forEach(item => {
+    const link = document.createElement("a");
+    link.innerText = item.title;
+    link.href = item.url;
+    link.target = "_blank";
+
+    content.appendChild(link);
+    content.appendChild(document.createElement("br"));
+  });
+
+  document.getElementById("mainPage").classList.add("hidden");
+  document.getElementById("filePage").classList.remove("hidden");
+}
+
+function goBack(){
+  document.getElementById("filePage").classList.add("hidden");
+  document.getElementById("mainPage").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
